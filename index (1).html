@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer Blue Static — Kwon Ohyul Birthday Project 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Y2K Bubble, Handwriting & Retro Pixel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Gowun+Dodum&family=Nunito:wght@600;700;800;900&family=Patrick+Hand&family=Silkscreen:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --sky-top: #cbe5f8;
+            --sky-bot: #d9eeff;
+            --grid-line: rgba(255, 255, 255, 0.55);
+            --ink-dark: #332c28;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--sky-top);
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.72) 1.3px, transparent 1.3px),
+                linear-gradient(to right, var(--grid-line) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, var(--grid-line) 1.5px, transparent 1.5px),
+                linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100%);
+            background-size: 20px 20px, 32px 32px, 32px 32px, 100% 100%;
+            background-position: 10px 10px, 0 0, 0 0, 0 0;
+            background-attachment: fixed;
+            color: var(--ink-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-bubble {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        .font-hand {
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .font-korean {
+            font-family: 'Gowun Dodum', sans-serif;
+        }
+
+        .font-pixel {
+            font-family: 'Silkscreen', monospace;
+        }
+
+        /* Glossy 3D Bubble Letters for "OYUL" */
+        .oyul-letter {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            display: inline-block;
+            -webkit-text-stroke: 2.5px #2b3440;
+            paint-order: stroke fill;
+            filter: drop-shadow(0px 3px 0px rgba(43, 52, 64, 0.22));
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+
+        .oyul-letter:hover {
+            transform: translateY(-4px) scale(1.1) rotate(-5deg);
+        }
+
+        .oyul-o {
+            color: #f49ac1;
+        }
+
+        .oyul-y {
+            color: #f9d976;
+        }
+
+        .oyul-u {
+            color: #8ecae6;
+        }
+
+        .oyul-l {
+            color: #b8a9e3;
+        }
+
+        /* Holographic Rainbow Ticket */
+        .holo-ticket {
+            background: linear-gradient(125deg, #e0c3fc 0%, #8ec5fc 28%, #f9f586 58%, #fbc2eb 82%, #a1c4fd 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 5px 14px rgba(59, 91, 130, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .holo-ticket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.68) 48%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Double-Outlined Centerpiece Sticker Letters: KWON OHYUL */
+        .sticker-word {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.04em;
+            line-height: 0.92;
+        }
+
+        .sticker-char {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            display: inline-block;
+            -webkit-text-stroke: 3px #4a3b32;
+            paint-order: stroke fill;
+            text-shadow:
+                -4px -4px 0 #fffdf5,
+                4px -4px 0 #fffdf5,
+                -4px 4px 0 #fffdf5,
+                4px 4px 0 #fffdf5,
+                0px -5px 0 #fffdf5,
+                0px 5px 0 #fffdf5,
+                -5px 0px 0 #fffdf5,
+                5px 0px 0 #fffdf5,
+                0px 6px 12px rgba(74, 59, 50, 0.2);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .sticker-char:hover {
+            transform: scale(1.12) rotate(4deg);
+            z-index: 20;
+        }
+
+        /* Beige Masking Washi Tape */
+        .washi-tape {
+            background-color: rgba(242, 232, 201, 0.88);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-left: 1.5px dashed rgba(120, 105, 80, 0.24);
+            border-right: 1.5px dashed rgba(120, 105, 80, 0.24);
+        }
+
+        /* Polaroid Card Frame */
+        .polaroid-card {
+            background: #ffffff;
+            box-shadow: 0 12px 28px rgba(35, 55, 85, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .polaroid-card:hover {
+            box-shadow: 0 18px 36px rgba(35, 55, 85, 0.24);
+        }
+
+        /* Yellow Sticky Note "562'S PLAYBOOK" */
+        .sticky-note-yellow {
+            background-color: #fdf096;
+            box-shadow: 6px 10px 22px rgba(55, 70, 95, 0.16);
+            position: relative;
+        }
+
+        .sticky-note-yellow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, transparent 48%, rgba(0, 0, 0, 0.09) 50%, #ebd665 56%, #fae878 100%);
+            border-top-left-radius: 6px;
+            box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Scalloped CHUPA CHUPS Sticker */
+        .chupa-badge {
+            background: #ffe066;
+            border: 3px solid #d94e4e;
+            box-shadow: 0 0 0 3.5px #ffffff, 0 6px 14px rgba(45, 55, 72, 0.18);
+            border-radius: 26px;
+            position: relative;
+        }
+
+        .chupa-badge::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1.5px dashed #d94e4e;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        /* Scrapbook Paper Card for Subpages */
+        .scrapbook-card {
+            background: #fffdf9;
+            border: 2.5px solid #4a3b32;
+            box-shadow: 6px 6px 0px rgba(74, 59, 50, 0.16);
+            border-radius: 24px;
+        }
+
+        /* Holographic ID Card Themes */
+        .id-theme-sky {
+            background: linear-gradient(135deg, #d7efff 0%, #f5e6ff 52%, #fff2cc 100%);
+        }
+
+        .id-theme-pink {
+            background: linear-gradient(135deg, #ffd6e7 0%, #fff0d6 55%, #e2f5ff 100%);
+        }
+
+        .id-theme-mint {
+            background: linear-gradient(135deg, #d3f8e2 0%, #e4c1f9 55%, #fcf6bd 100%);
+        }
+
+        .id-theme-lavender {
+            background: linear-gradient(135deg, #e5d4ff 0%, #ffd6e0 55%, #d0f4de 100%);
+        }
+
+        /* Y2K Transparent CD Case & Spinning Disc */
+        .cd-jewel-case {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(215, 238, 255, 0.5) 50%, rgba(255, 255, 255, 0.8) 100%);
+            backdrop-filter: blur(8px);
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 14px 32px rgba(45, 65, 95, 0.18), inset 0 0 18px rgba(255, 255, 255, 0.85);
+        }
+
+        .cd-disc {
+            background: conic-gradient(from 0deg,
+                    #fbc2eb,
+                    #a6c1ee,
+                    #fdf096,
+                    #93c47d,
+                    #f49ac1,
+                    #8ecae6,
+                    #fbc2eb);
+            box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.65), 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes spinCD {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cd-spinning {
+            animation: spinCD 5s linear infinite;
+        }
+
+        /* Animations */
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.95;
+            }
+
+            50% {
+                transform: scale(1.16) rotate(10deg);
+                opacity: 0.75;
+            }
+        }
+
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(3deg);
+            }
+        }
+
+        @keyframes bounceSticker {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            35% {
+                transform: scale(1.22) rotate(-10deg);
+            }
+
+            70% {
+                transform: scale(0.95) rotate(6deg);
+            }
+        }
+
+        .animate-twinkle {
+            animation: twinkle 2.8s ease-in-out infinite;
+        }
+
+        .animate-float {
+            animation: floatSlow 3.8s ease-in-out infinite;
+        }
+
+        .animate-bounce-once {
+            animation: bounceSticker 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .sticker-interactive {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .sticker-interactive:hover {
+            transform: scale(1.08) rotate(-3deg);
+        }
+    </style>
+</head>
+
+<body class="relative selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Decorative Background Scalloped Swirls & Sparkles (Fixed Backdrop) -->
+    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75" viewBox="0 0 1200 900"
+        preserveAspectRatio="none" fill="none">
+        <path d="M-20 45 Q 110 85, 220 35 T 450 25 Q 540 40, 610 -10" stroke="#ffffff" stroke-width="14"
+            stroke-linecap="round" />
+        <path d="M-20 45 Q 110 85, 220 35 T 450 25 Q 540 40, 610 -10" stroke="#9ecbf2" stroke-width="2.5"
+            stroke-dasharray="8 6" stroke-linecap="round" />
+        <path d="M760 -10 Q 860 65, 1020 45 T 1230 85" stroke="#f7d6e6" stroke-width="18" stroke-linecap="round"
+            opacity="0.75" />
+        <path d="M760 -10 Q 860 65, 1020 45 T 1230 85" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 6"
+            stroke-linecap="round" />
+        <path d="M-20 845 Q 140 800, 290 855 T 610 865 Q 780 835, 960 880 T 1230 845" stroke="#9ecbf2" stroke-width="26"
+            stroke-linecap="round" opacity="0.5" />
+        <path d="M-20 855 Q 150 812, 300 865 T 620 875 Q 790 845, 970 888 T 1230 855" stroke="#ffffff" stroke-width="3"
+            stroke-dasharray="8 7" stroke-linecap="round" />
+    </svg>
+
+    <!-- ================================================================== -->
+    <!-- PAGE 1: FRONT PAGE / 562'S MESSY ROOM                              -->
+    <!-- ================================================================== -->
+    <div id="page1Front"
+        class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-16 transition-all duration-300">
+
+        <!-- Scattered Twinkling Stars -->
+        <div class="pointer-events-none" aria-hidden="true">
+            <svg class="w-7 h-7 text-[#ffe066] absolute top-24 left-[28%] animate-twinkle" viewBox="0 0 24 24"
+                fill="currentColor" stroke="#4a3b32" stroke-width="1.5">
+                <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+            </svg>
+            <svg class="w-6 h-6 text-[#f49ac1] absolute top-[48%] left-6 sm:left-12 animate-twinkle"
+                style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="currentColor" stroke="#4a3b32"
+                stroke-width="1.5">
+                <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+            </svg>
+            <svg class="w-8 h-8 text-[#ffe066] absolute top-[50%] right-6 sm:right-12 animate-twinkle"
+                style="animation-delay: 1.2s;" viewBox="0 0 24 24" fill="currentColor" stroke="#4a3b32"
+                stroke-width="1.5">
+                <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+            </svg>
+            <svg class="w-6 h-6 text-[#f49ac1] absolute bottom-[26%] left-[36%] animate-float" viewBox="0 0 24 24"
+                fill="currentColor" stroke="#4a3b32" stroke-width="1.5">
+                <path
+                    d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            <svg class="w-6 h-6 text-[#8ecae6] absolute top-[62%] right-14 animate-float" style="animation-delay: 1.4s;"
+                viewBox="0 0 24 24" fill="currentColor" stroke="#4a3b32" stroke-width="1.5">
+                <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+            </svg>
+        </div>
+
+        <!-- 1. TOP HEADER ROW (Clean without floating navbar) -->
+        <header class="flex items-center justify-between gap-2 sm:gap-4 mb-6 sm:mb-8">
+            <!-- Top-Left: Tilted Mint-Green Badge -->
+            <div onclick="showToast('✨ SUMMER BLUE STATIC • KWON OHYUL FAN PROJECT 2027')"
+                class="transform -rotate-6 hover:rotate-0 transition-transform duration-300 cursor-pointer shrink-0">
+                <div
+                    class="bg-[#bce3d4] border-2 border-[#7ebaa3] px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg shadow-sm text-center">
+                    <p class="font-bubble text-xs sm:text-sm leading-tight text-[#1d4e3e] tracking-wide">
+                        SUMMER<br>BLUE STATIC
+                    </p>
+                    <span
+                        class="block mt-0.5 text-[8px] sm:text-[9.5px] font-extrabold text-[#2b6b56] tracking-wider uppercase">
+                        ★ FAN PROJECT ★
+                    </span>
+                </div>
+            </div>
+
+            <!-- Top-Center: Glossy 3D Bubble Letters "OYUL" -->
+            <div class="text-center">
+                <div
+                    class="text-4xl sm:text-6xl tracking-wide flex items-center justify-center gap-0.5 sm:gap-1 leading-none">
+                    <span class="oyul-letter oyul-o">O</span>
+                    <span class="oyul-letter oyul-y">Y</span>
+                    <span class="oyul-letter oyul-u">U</span>
+                    <span class="oyul-letter oyul-l">L</span>
+                </div>
+            </div>
+
+            <!-- Top-Right: Holographic Rainbow Ticket "자두 자두 불링 [귀염] 4040" -->
+            <div onclick="showToast('🎟️ Hologram Fan Ticket #4040 — Admit One to 562\'s Room!')"
+                class="holo-ticket rounded-xl px-3 sm:px-4 py-2 transform -rotate-3 hover:rotate-0 transition-transform duration-300 cursor-pointer shrink-0">
+                <div class="flex items-center justify-between gap-2.5 leading-none mb-1.5">
+                    <span class="font-korean font-bold text-[9.5px] sm:text-xs text-slate-800 tracking-tight">자두 자두 불링
+                        [귀염]</span>
+                    <span class="font-bubble text-xs sm:text-base text-slate-900">4040</span>
+                </div>
+                <svg class="h-4 sm:h-5 w-24 sm:w-32 text-slate-900" viewBox="0 0 120 18" fill="currentColor">
+                    <rect x="2" y="0" width="2.5" height="18" />
+                    <rect x="7" y="0" width="1.2" height="18" />
+                    <rect x="11" y="0" width="4" height="18" />
+                    <rect x="18" y="0" width="1.8" height="18" />
+                    <rect x="23" y="0" width="4.5" height="18" />
+                    <rect x="30" y="0" width="1.2" height="18" />
+                    <rect x="34" y="0" width="2.8" height="18" />
+                    <rect x="40" y="0" width="1.8" height="18" />
+                    <rect x="45" y="0" width="4" height="18" />
+                    <rect x="52" y="0" width="1.5" height="18" />
+                    <rect x="57" y="0" width="3" height="18" />
+                    <rect x="63" y="0" width="1.8" height="18" />
+                    <rect x="68" y="0" width="4.2" height="18" />
+                    <rect x="75" y="0" width="1.2" height="18" />
+                    <rect x="80" y="0" width="3.2" height="18" />
+                    <rect x="86" y="0" width="2" height="18" />
+                    <rect x="92" y="0" width="4" height="18" />
+                    <rect x="99" y="0" width="2.2" height="18" />
+                    <rect x="105" y="0" width="4.5" height="18" />
+                    <rect x="113" y="0" width="2" height="18" />
+                </svg>
+            </div>
+        </header>
+
+        <!-- 2. UPPER-MIDDLE: LEFT POLAROID ("OHYUL.27") & RIGHT STICKY NOTE ("562'S PLAYBOOK") -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center my-2 sm:my-4">
+
+            <!-- Left Polaroid: Clicking photo opens Instagram @4shoboiz; dedicated button changes photo -->
+            <div class="md:col-span-6 relative flex justify-center">
+                <!-- Blue Hand-Drawn Sparkle Swirl -->
+                <svg class="w-16 h-16 text-[#5b9bd5] absolute -bottom-5 left-6 sm:left-14 z-30 pointer-events-none"
+                    viewBox="0 0 80 80" fill="none">
+                    <path d="M12 52 C 22 30, 48 35, 38 56 C 30 70, 52 72, 66 56" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M22 22 L24 28 L30 30 L24 32 L22 38 L20 32 L14 30 L20 28 Z" fill="#8ecae6" stroke="#4a3b32"
+                        stroke-width="1.3" />
+                </svg>
+
+                <!-- Small Yellow Star Sticker -->
+                <svg class="w-9 h-9 text-[#ffe066] absolute -bottom-3 right-8 sm:right-16 z-30 animate-twinkle pointer-events-none"
+                    viewBox="0 0 24 24" fill="currentColor" stroke="#4a3b32" stroke-width="1.8">
+                    <path
+                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                </svg>
+
+                <!-- Polaroid Card Frame -->
+                <div
+                    class="polaroid-card relative w-full max-w-[260px] sm:max-w-[280px] p-3.5 pb-4 rounded-[4px] transform -rotate-4 hover:rotate-0 group">
+                    <!-- Beige Washi Tape Strips -->
+                    <div
+                        class="washi-tape w-16 h-5 absolute -top-2.5 -left-3.5 transform -rotate-25 z-20 pointer-events-none">
+                    </div>
+                    <div
+                        class="washi-tape w-16 h-5 absolute -top-2.5 -right-3.5 transform rotate-25 z-20 pointer-events-none">
+                    </div>
+
+                    <!-- Clickable Photo Area -> Opens Instagram Profile @4shoboiz -->
+                    <a href="https://www.instagram.com/4shoboiz/" target="_blank" rel="noopener noreferrer"
+                        data-ig-link data-ig-title
+                        title="Buka Instagram @4shoboiz"
+                        class="block relative w-full aspect-[4/4.3] bg-sky-100 overflow-hidden border border-slate-200 cursor-pointer">
+                        <img id="mainPolaroidImg"
+                            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=650&q=80"
+                            onerror="this.src='https://placehold.co/440x470/b5deff/2b3440?text=OHYUL.27'"
+                            alt="Kwon Ohyul — @4shoboiz"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+
+                        <!-- White Sparkle Doodles on Photo -->
+                        <svg class="w-6 h-6 text-white absolute bottom-3 left-2.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] pointer-events-none"
+                            viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 1L14.2 9.8L23 12L14.2 14.2L12 23L9.8 14.2L1 12L9.8 9.8L12 1Z" />
+                        </svg>
+                        <svg class="w-4 h-4 text-white absolute top-4 right-3 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] pointer-events-none"
+                            viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 1L14.2 9.8L23 12L14.2 14.2L12 23L9.8 14.2L1 12L9.8 9.8L12 1Z" />
+                        </svg>
+
+                        <!-- Subtle Instagram Tooltip Badge on Hover -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-center pb-3">
+                            <span
+                                class="bg-white/95 text-slate-800 text-xs font-extrabold px-3 py-1 rounded-full shadow-md flex items-center gap-1 border border-pink-200">
+                                <span>↗</span> <span data-ig-handle>@4shoboiz</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Bottom Polaroid Margin: Caption -->
+                    <div class="mt-2.5 px-0.5 flex items-center justify-between gap-2">
+                        <a href="https://www.instagram.com/4shoboiz/" target="_blank" rel="noopener noreferrer"
+                            data-ig-link
+                            class="font-pixel text-xs text-slate-600 hover:text-pink-600 transition-colors">
+                            OHYUL.27
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Yellow Sticky Note: "562'S PLAYBOOK" -> Navigates to Page 2 -->
+            <div class="md:col-span-6 relative flex justify-center pt-3">
+                <div
+                    class="sticky-note-yellow w-full max-w-[300px] sm:max-w-[320px] p-5 pt-7 pb-6 rounded-[3px] transform rotate-3 hover:rotate-0 transition-transform duration-300">
+
+                    <!-- 3D Pink Pushpin -->
+                    <div
+                        class="w-8 h-9 absolute -top-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-md">
+                        <svg viewBox="0 0 40 46" fill="none">
+                            <path d="M20 26 L18 42 L22 26 Z" fill="#94a3b8" />
+                            <ellipse cx="20" cy="24" rx="11" ry="5.5" fill="#c94a7c" />
+                            <path d="M14 12 L13 23 C13 25, 27 25, 27 23 L26 12 Z" fill="#e66c9c" />
+                            <ellipse cx="20" cy="11" rx="10" ry="5" fill="#f48fb6" />
+                            <ellipse cx="17" cy="9.5" rx="4" ry="1.8" fill="#ffffff" opacity="0.7" />
+                        </svg>
+                    </div>
+
+                    <h2
+                        class="font-hand font-bold text-2xl sm:text-[26px] text-[#e66c9c] tracking-wide border-b-2 border-[#e66c9c] pb-1 mb-3 leading-tight">
+                        562'S PLAYBOOK
+                    </h2>
+
+                    <ul class="space-y-2.5 font-hand text-xl sm:text-[22px] text-[#3a3532] leading-snug">
+                        <li>
+                            <button onclick="openSubpage('events')"
+                                class="w-full text-left flex items-center justify-between group hover:text-[#e66c9c] hover:translate-x-1.5 transition-all cursor-pointer">
+                                <span>01. EVENT DETAILS</span>
+                                <span
+                                    class="text-xs font-sans font-extrabold bg-white/80 text-pink-600 px-2 py-0.5 rounded-md border border-pink-200 group-hover:bg-pink-500 group-hover:text-white transition-colors">→</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openSubpage('goods')"
+                                class="w-full text-left flex items-center justify-between group hover:text-[#2563eb] hover:translate-x-1.5 transition-all cursor-pointer">
+                                <span>02. GOODS LOOKUP</span>
+                                <svg class="w-6 h-6 shrink-0 text-[#f59e0b]" viewBox="0 0 24 24" fill="#fde047"
+                                    stroke="#4a3b32" stroke-width="1.6">
+                                    <circle cx="12" cy="12" r="9.5" />
+                                    <circle cx="9" cy="10" r="1" fill="#4a3b32" />
+                                    <circle cx="15" cy="10" r="1" fill="#4a3b32" />
+                                    <path d="M8.5 14 Q12 17 15.5 14" fill="none" stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openSubpage('club')"
+                                class="w-full text-left flex items-center justify-between gap-2 group hover:text-[#7c3aed] hover:translate-x-1.5 transition-all cursor-pointer">
+                                <span>03. OHYUL JOURNALING CLUB</span>
+                                <span
+                                    class="text-[11px] font-sans font-extrabold bg-white/80 text-purple-700 px-2 py-0.5 rounded-md border border-purple-200 shrink-0">ID</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openSubpage('mix')"
+                                class="w-full text-left flex items-center justify-between pr-3 group hover:text-[#059669] hover:translate-x-1.5 transition-all cursor-pointer">
+                                <span>04. SUMMER MIX</span>
+                                <svg class="w-6 h-6 shrink-0 text-[#e66c9c]" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                </svg>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CENTERPIECE TYPOGRAPHY: "KWON OHYUL" + SUBTITLE -->
+        <section class="my-6 sm:my-8 text-center">
+            <div class="sticker-word text-[64px] sm:text-[88px] mb-1">
+                <span class="sticker-char" style="color: #f6b26b;">K</span>
+                <span class="sticker-char" style="color: #93c47d;">W</span>
+                <span class="sticker-char" style="color: #f49ac1;">O</span>
+                <span class="sticker-char" style="color: #ffe599;">N</span>
+            </div>
+            <div class="sticker-word text-[64px] sm:text-[88px]">
+                <span class="sticker-char" style="color: #8ecae6;">O</span>
+                <span class="sticker-char" style="color: #a2c495;">H</span>
+                <span class="sticker-char" style="color: #b4a7d6;">Y</span>
+                <span class="sticker-char" style="color: #f4a28c;">U</span>
+                <span class="sticker-char" style="color: #fce596;">L</span>
+            </div>
+            <p class="mt-3 font-pixel text-[11px] sm:text-xs tracking-[0.22em] text-slate-700 font-bold uppercase">
+                ★ KWON OHYUL BIRTHDAY PROJECT 2027 ★
+            </p>
+        </section>
+
+        <!-- 4. BOTTOM ROW: KAWAII STICKERS & SECOND POLAROID ("26' VACAY") -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end mt-2">
+
+            <!-- Bottom-Left: Kawaii Banana Sticker, GOOD VIBES & CHUPA CHUPS Badges -->
+            <div class="md:col-span-5 flex flex-row md:flex-col items-center justify-around md:justify-between gap-4">
+                <!-- Smiling Peeled Banana Sticker -->
+                <div id="bananaSticker" onclick="bounceBanana()" class="sticker-interactive"
+                    title="Klik pisang kawaii!">
+                    <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-sm" viewBox="0 0 130 130" fill="none">
+                        <path
+                            d="M62 16 C75 16, 84 32, 85 52 C102 52, 112 66, 104 82 C108 94, 102 108, 86 110 C68 114, 44 108, 30 94 C18 82, 20 62, 34 54 C38 34, 48 16, 62 16 Z"
+                            fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+                        <path d="M22 36 L14 30 M26 27 L20 19" stroke="#5b9bd5" stroke-width="2.2"
+                            stroke-linecap="round" />
+                        <path d="M56 26 C52 55, 62 84, 94 98 C82 106, 56 105, 40 88 C28 74, 34 45, 56 26 Z"
+                            fill="#ffe066" stroke="#4a3b32" stroke-width="2.6" stroke-linejoin="round" />
+                        <path d="M54 26 L56 19 L62 21 L60 28 Z" fill="#8d6e63" stroke="#4a3b32" stroke-width="2"
+                            stroke-linejoin="round" />
+                        <path d="M44 54 C28 54, 22 66, 26 78 C34 72, 40 72, 46 76 Z" fill="#fff3b0" stroke="#4a3b32"
+                            stroke-width="2.4" stroke-linejoin="round" />
+                        <path d="M68 54 C84 50, 96 60, 94 74 C86 68, 78 68, 70 72 Z" fill="#fff3b0" stroke="#4a3b32"
+                            stroke-width="2.4" stroke-linejoin="round" />
+                        <circle cx="53" cy="44" r="2.5" fill="#4a3b32" />
+                        <circle cx="64" cy="45" r="2.5" fill="#4a3b32" />
+                        <ellipse cx="49" cy="48" rx="3" ry="1.8" fill="#f49ac1" />
+                        <ellipse cx="68" cy="49" rx="3" ry="1.8" fill="#f49ac1" />
+                        <path d="M56 48 Q58.5 53 61 48 Z" fill="#f49ac1" stroke="#4a3b32" stroke-width="1.6"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Round Orange Badge: GOOD VIBES -->
+                    <div onclick="showToast('🍊 GOOD VIBES ONLY!')"
+                        class="sticker-interactive w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#f5a642] border-[3px] border-white shadow-[0_4px_12px_rgba(45,55,72,0.18)] flex items-center justify-center p-1 transform -rotate-6">
+                        <div
+                            class="w-full h-full rounded-full border border-[#fff3d6] flex flex-col items-center justify-center text-center leading-none">
+                            <span
+                                class="font-bubble text-xs text-white tracking-wider drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]">GOOD</span>
+                            <span
+                                class="font-bubble text-xs text-white tracking-wider drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] mt-0.5">VIBES</span>
+                        </div>
+                    </div>
+
+                    <!-- Scalloped CHUPA CHUPS Sticker -->
+                    <div onclick="showToast('🍭 Sweet Summer: CHUPA CHUPS!')"
+                        class="sticker-interactive chupa-badge px-4 py-2 transform rotate-3">
+                        <div class="text-center leading-none">
+                            <span
+                                class="block font-bubble text-xs sm:text-sm text-[#d94e4e] tracking-tight">CHUPA</span>
+                            <span
+                                class="block font-bubble text-xs sm:text-sm text-[#d94e4e] tracking-tight">CHUPS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom-Right Polaroid ("26' VACAY"): Clicking photo opens Instagram @4shoboiz; dedicated button changes photo -->
+            <div class="md:col-span-7 relative flex justify-center pb-3">
+                <div
+                    class="polaroid-card relative w-full max-w-[320px] sm:max-w-[350px] p-3.5 pb-4 rounded-[4px] transform rotate-3 hover:rotate-0 group">
+
+                    <!-- Clickable Photo Container -> Opens Instagram Profile @4shoboiz -->
+                    <a href="https://www.instagram.com/4shoboiz/" target="_blank" rel="noopener noreferrer"
+                        data-ig-link data-ig-title
+                        title="Buka Instagram @4shoboiz"
+                        class="block relative w-full aspect-[16/11] bg-slate-200 overflow-hidden border border-slate-200 cursor-pointer">
+                        <img id="secondaryPolaroidImg"
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80"
+                            onerror="this.src='https://placehold.co/520x360/d8b4fe/4c1d95?text=26%27+VACAY'"
+                            alt="26' Vacay — @4shoboiz"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+
+                        <!-- Purple 3D Comic Badge "FUN!" -->
+                        <span
+                            class="font-bubble text-2xl sm:text-3xl text-[#8b5cf6] absolute right-3 top-1/2 -translate-y-1/2 transform -rotate-12 pointer-events-none select-none"
+                            style="-webkit-text-stroke: 1.5px #2b3440; paint-order: stroke fill; text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 3px 6px rgba(0,0,0,0.25);">
+                            FUN!
+                        </span>
+
+                        <!-- Subtle Instagram Tooltip Badge on Hover -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-center pb-3">
+                            <span
+                                class="bg-white/95 text-slate-800 text-xs font-extrabold px-3 py-1 rounded-full shadow-md flex items-center gap-1 border border-purple-200">
+                                <span>↗</span> <span data-ig-handle>@4shoboiz</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Bottom Polaroid Margin: "26' VACAY" Caption -->
+                    <div class="mt-2.5 pr-11 flex items-center justify-between gap-2">
+                        <a href="https://www.instagram.com/4shoboiz/" target="_blank" rel="noopener noreferrer"
+                            data-ig-link
+                            class="font-bubble text-sm sm:text-base text-[#6d4aff] hover:text-pink-600 tracking-wide transition-colors">
+                            26' VACAY
+                        </a>
+                    </div>
+
+                    <!-- Cute Kawaii Smiling Corn Sticker on Bottom-Right Corner -->
+                    <div onclick="showToast('🌽 Kawaii Corn Sticker!')"
+                        class="sticker-interactive absolute -bottom-5 -right-4 z-30 drop-shadow-sm"
+                        title="Kawaii Corn Sticker">
+                        <svg class="w-16 h-20 sm:w-18 sm:h-22" viewBox="0 0 80 96" fill="none">
+                            <path
+                                d="M40 8 C54 8, 62 24, 60 48 C72 48, 74 66, 62 78 C52 88, 28 88, 18 78 C6 66, 8 48, 20 48 C18 24, 26 8, 40 8 Z"
+                                fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+                            <ellipse cx="40" cy="42" rx="14" ry="25" fill="#ffe066" stroke="#4a3b32"
+                                stroke-width="2.5" />
+                            <path d="M33 22 V62 M40 17 V66 M47 22 V62 M27 30 H53 M26 40 H54 M27 50 H53" stroke="#f59f00"
+                                stroke-width="1.6" stroke-linecap="round" />
+                            <path d="M26 44 C13 48, 14 68, 36 74 C31 62, 29 52, 26 44 Z" fill="#8ce09b" stroke="#4a3b32"
+                                stroke-width="2.4" stroke-linejoin="round" />
+                            <path d="M54 44 C67 48, 66 68, 44 74 C49 62, 51 52, 54 44 Z" fill="#69db7c" stroke="#4a3b32"
+                                stroke-width="2.4" stroke-linejoin="round" />
+                            <circle cx="36" cy="39" r="2.2" fill="#4a3b32" />
+                            <circle cx="44" cy="39" r="2.2" fill="#4a3b32" />
+                            <ellipse cx="32.5" cy="42.5" rx="2.5" ry="1.5" fill="#f49ac1" />
+                            <ellipse cx="47.5" cy="42.5" rx="2.5" ry="1.5" fill="#f49ac1" />
+                            <path d="M38 43 Q40 46 42 43" stroke="#4a3b32" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- PAGE 2: SUB-PAGES VIEW (FULL SCREEN WHEN CLICKING STICKY NOTE)     -->
+    <!-- ================================================================== -->
+    <div id="page2Subpages" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-20">
+
+        <!-- Top Navigation Bar for Page 2 -->
+        <div
+            class="bg-white/90 backdrop-blur-md border-2 border-[#4a3b32] rounded-2xl p-3 sm:p-4 mb-6 shadow-[4px_4px_0px_rgba(74,59,50,0.15)] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button onclick="backToFrontPage()"
+                class="w-full sm:w-auto bg-[#fdf096] hover:bg-[#fce665] text-[#3a3532] border-2 border-[#4a3b32] px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm shadow-2xs transition-transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                <span>←</span> Back to 562's messy room
+            </button>
+
+            <!-- Quick-Switch Pills for all 4 sections -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                <button onclick="openSubpage('events')" id="pill-events"
+                    class="subpage-pill px-3 py-1.5 rounded-full text-xs font-extrabold border-2 transition-all cursor-pointer">
+                    01. Event Details
+                </button>
+                <button onclick="openSubpage('goods')" id="pill-goods"
+                    class="subpage-pill px-3 py-1.5 rounded-full text-xs font-extrabold border-2 transition-all cursor-pointer">
+                    02. Goods Lookup
+                </button>
+                <button onclick="openSubpage('club')" id="pill-club"
+                    class="subpage-pill px-3 py-1.5 rounded-full text-xs font-extrabold border-2 transition-all cursor-pointer">
+                    03. ID Maker
+                </button>
+                <button onclick="openSubpage('mix')" id="pill-mix"
+                    class="subpage-pill px-3 py-1.5 rounded-full text-xs font-extrabold border-2 transition-all cursor-pointer">
+                    04. Summer Mix
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 01: EVENT DETAILS (Jakarta, Seoul, Daegu)              -->
+        <!-- ============================================================== -->
+        <section id="sub-events" class="subpage-panel hidden space-y-6">
+            <div class="scrapbook-card p-6 sm:p-8">
+                <div
+                    class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-pink-200 pb-4 mb-6">
+                    <div>
+                        <span
+                            class="inline-block bg-pink-100 text-pink-700 font-pixel text-[10px] px-2.5 py-1 rounded-full mb-1">01
+                            // CAFE EVENT SCHEDULE</span>
+                        <h2 class="font-bubble text-3xl sm:text-4xl text-[#e66c9c]">EVENT DETAILS</h2>
+                    </div>
+                    <!-- City Switcher Tabs -->
+                    <div class="flex gap-2 bg-sky-50 p-1.5 rounded-2xl border border-sky-200">
+                        <button onclick="selectEventCity('jakarta')" id="cityTab-jakarta"
+                            class="city-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer">🇮🇩
+                            Jakarta</button>
+                        <button onclick="selectEventCity('seoul')" id="cityTab-seoul"
+                            class="city-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer">🇰🇷
+                            Seoul</button>
+                        <button onclick="selectEventCity('daegu')" id="cityTab-daegu"
+                            class="city-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer">🍑
+                            Daegu</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic City Content -->
+                <div id="eventCityContainer" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 02: GOODS LOOKUP (8 Freebies Collector Tray)           -->
+        <!-- ============================================================== -->
+        <section id="sub-goods" class="subpage-panel hidden space-y-6">
+            <div class="scrapbook-card p-6 sm:p-8">
+                <div
+                    class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-sky-200 pb-4 mb-6">
+                    <div>
+                        <span
+                            class="inline-block bg-sky-100 text-sky-700 font-pixel text-[10px] px-2.5 py-1 rounded-full mb-1">02
+                            // FREEBIES & MERCH ARCHIVE</span>
+                        <h2 class="font-bubble text-3xl sm:text-4xl text-[#3b82f6]">GOODS LOOKUP</h2>
+                    </div>
+                    <div
+                        class="bg-[#fdf096] border-2 border-[#4a3b32] px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold">
+                        Collected: <span id="collectedCount" class="text-pink-600 text-base">0</span> / 8 Items
+                    </div>
+                </div>
+
+                <p class="text-sm text-slate-600 mb-5">Klik item mana saja untuk melihat detail spesifikasi & tandai
+                    koleksi freebies-mu!</p>
+
+                <!-- 8 Freebies Grid -->
+                <div id="goodsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 03: OHYUL JOURNALING CLUB ID CARD GENERATOR            -->
+        <!-- ============================================================== -->
+        <section id="sub-club" class="subpage-panel hidden space-y-6">
+            <div class="scrapbook-card p-6 sm:p-8">
+                <div class="border-b-2 border-dashed border-purple-200 pb-4 mb-6">
+                    <span
+                        class="inline-block bg-purple-100 text-purple-700 font-pixel text-[10px] px-2.5 py-1 rounded-full mb-1">03
+                        // OFFICIAL MEMBERSHIP PASS</span>
+                    <h2 class="font-bubble text-3xl sm:text-4xl text-[#8b5cf6]">OHYUL JOURNALING CLUB</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Controls -->
+                    <div class="lg:col-span-6 space-y-4 bg-purple-50/60 p-5 rounded-2xl border-2 border-purple-200">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Member
+                                Name</label>
+                            <input type="text" id="idNameInput" maxlength="20" value="OHYUL LOVER"
+                                oninput="updateIdPreview()"
+                                class="w-full px-3.5 py-2 rounded-xl border-2 border-purple-300 bg-white font-bold text-sm focus:outline-none focus:border-pink-400">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Date of
+                                    Birth</label>
+                                <input type="text" id="idDobInput" maxlength="16" value="2005.01.23"
+                                    oninput="updateIdPreview()"
+                                    class="w-full px-3.5 py-2 rounded-xl border-2 border-purple-300 bg-white font-bold text-sm focus:outline-none focus:border-pink-400">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Speciality</label>
+                                <select id="idSpecInput" onchange="updateIdPreview()"
+                                    class="w-full px-3 py-2 rounded-xl border-2 border-purple-300 bg-white font-bold text-sm focus:outline-none focus:border-pink-400">
+                                    <option value="STICKER HOARDER">STICKER HOARDER</option>
+                                    <option value="POLAROID ARCHIVIST">POLAROID ARCHIVIST</option>
+                                    <option value="WASHI TAPE CURATOR">WASHI TAPE CURATOR</option>
+                                    <option value="SUMMER MIX DJ">SUMMER MIX DJ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">Card
+                                Theme</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="setIdTheme('sky')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-200 border-2 border-slate-700 cursor-pointer">☁️
+                                    Sky Blue</button>
+                                <button type="button" onclick="setIdTheme('pink')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-200 border-2 border-slate-700 cursor-pointer">🌸
+                                    Peach Pink</button>
+                                <button type="button" onclick="setIdTheme('mint')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-200 border-2 border-slate-700 cursor-pointer">🍈
+                                    Melon Mint</button>
+                                <button type="button" onclick="setIdTheme('lavender')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-200 border-2 border-slate-700 cursor-pointer">🍇
+                                    Lavender</button>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex flex-wrap gap-2.5">
+                            <label for="idPhotoUpload"
+                                class="bg-white hover:bg-pink-50 text-slate-800 border-2 border-[#4a3b32] px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-transform active:scale-95">
+                                📸 Upload Member Photo
+                            </label>
+                            <input type="file" id="idPhotoUpload" accept="image/*" class="hidden"
+                                onchange="handleIdPhotoUpload(event)">
+
+                            <button type="button" onclick="downloadIdCardPng()"
+                                class="bg-[#e66c9c] hover:bg-[#d8588b] text-white border-2 border-[#4a3b32] px-5 py-2 rounded-xl text-xs font-extrabold shadow-[3px_3px_0px_#4a3b32] transition-transform active:scale-95 cursor-pointer">
+                                💾 Save My ID Card (PNG)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Live Holographic ID Card Preview -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div id="idCardPreview"
+                            class="id-theme-sky w-full max-w-[380px] rounded-3xl border-[3px] border-[#4a3b32] p-5 shadow-[8px_8px_0px_rgba(74,59,50,0.2)] relative overflow-hidden">
+                            <div class="flex items-center justify-between border-b-2 border-[#4a3b32] pb-2.5 mb-4">
+                                <div>
+                                    <p class="font-pixel text-[10px] tracking-widest text-slate-700">SUMMER BLUE STATIC
+                                    </p>
+                                    <h3 class="font-bubble text-lg text-[#4a3b32]">OHYUL JOURNALING CLUB</h3>
+                                </div>
+                                <span
+                                    class="bg-white/90 border border-[#4a3b32] px-2.5 py-0.5 rounded-full font-pixel text-[10px] font-bold">NO.
+                                    0562</span>
+                            </div>
+
+                            <div class="flex gap-4 items-center">
+                                <div
+                                    class="w-24 h-28 rounded-2xl bg-white border-2 border-[#4a3b32] overflow-hidden shrink-0">
+                                    <img id="idCardAvatar"
+                                        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
+                                        alt="Member Avatar" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-1.5 text-left flex-1 min-w-0">
+                                    <div>
+                                        <span class="block text-[9px] font-pixel text-slate-500">NAME</span>
+                                        <p id="previewIdName" class="font-bubble text-lg text-slate-900 truncate">OHYUL
+                                            LOVER</p>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[9px] font-pixel text-slate-500">BIRTHDATE</span>
+                                        <p id="previewIdDob" class="font-bold text-xs text-slate-800">2005.01.23</p>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[9px] font-pixel text-slate-500">SPECIALITY</span>
+                                        <span id="previewIdSpec"
+                                            class="inline-block bg-white/85 border border-[#4a3b32] px-2 py-0.5 rounded-md font-pixel text-[9px] text-pink-700">STICKER
+                                            HOARDER</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="mt-4 pt-2.5 border-t border-dashed border-slate-500 flex items-center justify-between text-[10px] font-pixel text-slate-700">
+                                <span>VALID THRU: 2027.01.23</span>
+                                <span>★ 562 APPROVED ★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 04: SUMMER BLUE STATIC MIX (Y2K CD PLAYER)             -->
+        <!-- ============================================================== -->
+        <section id="sub-mix" class="subpage-panel hidden space-y-6">
+            <div class="scrapbook-card p-6 sm:p-8">
+                <div
+                    class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-emerald-200 pb-4 mb-6">
+                    <div>
+                        <span
+                            class="inline-block bg-emerald-100 text-emerald-700 font-pixel text-[10px] px-2.5 py-1 rounded-full mb-1">04
+                            // CURATED SOUNDTRACK</span>
+                        <h2 class="font-bubble text-3xl sm:text-4xl text-[#10b981]">SUMMER BLUE STATIC MIX</h2>
+                    </div>
+                    <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"
+                        class="bg-[#1DB954] hover:bg-[#1aa34a] text-white border-2 border-[#4a3b32] px-4 py-2 rounded-full text-xs font-extrabold shadow-xs flex items-center gap-1.5">
+                        <span>🎧</span> Open on Spotify ↗
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Transparent Y2K CD Player -->
+                    <div class="md:col-span-6 flex justify-center">
+                        <div class="cd-jewel-case w-full max-w-[330px] rounded-3xl p-5 flex flex-col items-center">
+                            <!-- Retro LCD Screen -->
+                            <div
+                                class="w-full bg-[#24342b] text-[#9ef01a] font-pixel text-xs px-3.5 py-2 rounded-xl border-2 border-slate-700 mb-4 flex items-center justify-between shadow-inner">
+                                <span id="lcdTrackTitle" class="truncate">01. SUMMER BLUE STATIC</span>
+                                <span id="lcdStatus" class="ml-2 shrink-0 text-[10px]">PAUSED</span>
+                            </div>
+
+                            <!-- Spinning Holographic Disc -->
+                            <div onclick="toggleCdPlay()"
+                                class="relative w-48 h-48 sm:w-52 sm:h-52 rounded-full cd-disc flex items-center justify-center cursor-pointer transition-transform hover:scale-102"
+                                id="cdDiscEl" title="Klik piringan CD untuk Play / Pause">
+                                <div
+                                    class="w-16 h-16 rounded-full bg-white/90 border-2 border-slate-400 flex items-center justify-center">
+                                    <div class="w-6 h-6 rounded-full bg-sky-200 border-2 border-slate-500"></div>
+                                </div>
+                                <span
+                                    class="absolute top-5 font-pixel text-[9px] text-slate-800 font-bold tracking-widest">562'S
+                                    MIX</span>
+                            </div>
+
+                            <!-- Player Controls -->
+                            <div class="mt-5 flex items-center gap-3">
+                                <button onclick="prevTrack()"
+                                    class="w-10 h-10 rounded-full bg-white border-2 border-[#4a3b32] font-bold hover:bg-sky-100 cursor-pointer">⏮</button>
+                                <button onclick="toggleCdPlay()" id="cdPlayBtn"
+                                    class="px-6 py-2.5 rounded-full bg-[#ffe066] hover:bg-[#ffd43b] border-2 border-[#4a3b32] font-bubble text-sm text-[#4a3b32] shadow-[3px_3px_0px_#4a3b32] cursor-pointer">
+                                    ▶ PLAY CD
+                                </button>
+                                <button onclick="nextTrack()"
+                                    class="w-10 h-10 rounded-full bg-white border-2 border-[#4a3b32] font-bold hover:bg-sky-100 cursor-pointer">⏭</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4-Track Playlist -->
+                    <div class="md:col-span-6 space-y-2.5" id="playlistContainer">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- GOODS INSPECT MODAL & EVENT MAP GUIDE MODAL                        -->
+    <!-- ================================================================== -->
+    <div id="infoModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+        <div class="bg-[#fffdf9] border-3 border-[#4a3b32] rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeInfoModal()"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 font-extrabold flex items-center justify-center cursor-pointer">✕</button>
+            <div id="infoModalContent"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TOAST NOTIFICATION BANNER                                          -->
+    <!-- ================================================================== -->
+    <div id="toastBanner"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div
+            class="bg-slate-900/90 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg border border-white/20 backdrop-blur-md">
+            <span id="toastMessage">Notifikasi</span>
+        </div>
+    </div>
+
+    <script src="instagram-link.js"></script>
+    <script src="photo-upload.js"></script>
+    <script>
+        /* ============================================================== */
+        /* 1. PAGE NAVIGATION (PAGE 1 <-> PAGE 2)                         */
+        /* ============================================================== */
+        function openSubpage(sectionKey) {
+            document.getElementById('page1Front').classList.add('hidden');
+            document.getElementById('page2Subpages').classList.remove('hidden');
+
+            document.querySelectorAll('.subpage-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('sub-' + sectionKey);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.subpage-pill').forEach(pill => {
+                pill.className = 'subpage-pill px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-slate-300 bg-white text-slate-600 hover:bg-sky-50 transition-all cursor-pointer';
+            });
+            const activePill = document.getElementById('pill-' + sectionKey);
+            if (activePill) {
+                activePill.className = 'subpage-pill px-3 py-1.5 rounded-full text-xs font-extrabold border-2 border-[#4a3b32] bg-[#ffe066] text-[#4a3b32] shadow-2xs transition-all cursor-pointer';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToFrontPage() {
+            if (isPlaying) toggleCdPlay();
+            document.getElementById('page2Subpages').classList.add('hidden');
+            document.getElementById('page1Front').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ============================================================== */
+        /* 2. STICKER ANIMATION (PHOTO UPLOAD & IG LINK IN SEPARATE JS)    */
+        /* ============================================================== */
+        function bounceBanana() {
+            const el = document.getElementById('bananaSticker');
+            el.classList.remove('animate-bounce-once');
+            void el.offsetWidth;
+            el.classList.add('animate-bounce-once');
+            showToast('🍌 Kawaii Banana says Happy Birthday Ohyul!');
+        }
+
+        /* ============================================================== */
+        /* 3. SECTION 01: EVENT DETAILS DATA & RENDERER                   */
+        /* ============================================================== */
+        const eventCities = {
+            jakarta: {
+                badge: "FLAGSHIP POP-UP",
+                title: "JAKARTA — BIJU CAFÉ",
+                date: "Saturday, 23 Jan 2027",
+                time: "11:00 – 19:00 WIB",
+                venue: "BIJU (Jl. Gunawarman / Kemang Corner, Jakarta Selatan)",
+                dresscode: "Pastel Sky Blue, White & Y2K Denim",
+                calUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Summer+Blue+Static+%E2%80%94+Kwon+Ohyul+Birthday+Event+(Jakarta)&dates=20270123T040000Z/20270123T120000Z&details=Kwon+Ohyul+Birthday+Project+2027+at+BIJU+Jakarta&location=BIJU+Jakarta",
+                guide: "Naik MRT turun di Stasiun Blok M BCA, lanjut ojek online ±7 menit menuju BIJU. Tunjukkan struk pembelian minuman untuk klaim All-Freebies Set!"
+            },
+            seoul: {
+                badge: "SEOUL EDITION",
+                title: "SEOUL — YEONNAM-DONG STUDIO",
+                date: "Saturday, 23 Jan 2027",
+                time: "12:00 – 20:00 KST",
+                venue: "Cafe Blue Static, Yeonnam-dong, Mapo-gu, Seoul",
+                dresscode: "Baby Blue Knit & Retro Headphones",
+                calUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Summer+Blue+Static+%E2%80%94+Kwon+Ohyul+Birthday+Event+(Seoul)&dates=20270123T030000Z/20270123T110000Z&details=Kwon+Ohyul+Birthday+Project+2027+in+Seoul&location=Yeonnam-dong+Seoul",
+                guide: "Keluar dari Hongik Univ. Station (Exit 3), berjalan lurus menyusuri Gyeongui Line Forest Park selama 6 menit."
+            },
+            daegu: {
+                badge: "HOMETOWN SPECIAL",
+                title: "DAEGU — DONGSEONG-RO",
+                date: "Sunday, 24 Jan 2027",
+                time: "12:00 – 19:00 KST",
+                venue: "562 Room Coffee, Jung-gu, Daegu",
+                dresscode: "Pastel Yellow & Casual Scrapbook Style",
+                calUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Summer+Blue+Static+%E2%80%94+Kwon+Ohyul+Birthday+Event+(Daegu)&dates=20270124T030000Z/20270124T100000Z&details=Kwon+Ohyul+Birthday+Project+2027+in+Daegu&location=Dongseong-ro+Daegu",
+                guide: "Turun di Jungangno Station (Exit 2), belok kanan ke area kafe Dongseong-ro sekitar 200 meter."
+            }
+        };
+
+        function selectEventCity(cityKey) {
+            const city = eventCities[cityKey];
+            document.querySelectorAll('.city-tab').forEach(t => {
+                t.className = 'city-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-white cursor-pointer';
+            });
+            document.getElementById('cityTab-' + cityKey).className = 'city-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#e66c9c] text-white shadow-xs cursor-pointer';
+
+            document.getElementById('eventCityContainer').innerHTML = `
+                <div class="md:col-span-7 space-y-3">
+                    <span class="inline-block bg-[#fdf096] border border-[#4a3b32] px-3 py-0.5 rounded-full font-pixel text-[10px] font-bold">${city.badge}</span>
+                    <h3 class="font-bubble text-2xl sm:text-3xl text-slate-800">${city.title}</h3>
+                    <div class="space-y-2 text-sm text-slate-700 bg-sky-50/80 p-4 rounded-2xl border border-sky-200">
+                        <p><strong>📅 Date:</strong> ${city.date}</p>
+                        <p><strong>⏰ Hours:</strong> ${city.time}</p>
+                        <p><strong>📍 Venue:</strong> ${city.venue}</p>
+                        <p><strong>👕 Dress Code:</strong> ${city.dresscode}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 pt-2">
+                        <a href="${city.calUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#8ecae6] hover:bg-[#72b9dc] text-slate-900 border-2 border-[#4a3b32] px-4 py-2 rounded-xl text-xs font-extrabold shadow-[3px_3px_0px_#4a3b32]">
+                            🗓️ Add to Google Calendar ↗
+                        </a>
+                        <button onclick="openMapGuide('${cityKey}')" class="bg-white hover:bg-pink-50 text-slate-800 border-2 border-[#4a3b32] px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+                            🗺️ Map Guide & Tips
+                        </button>
+                    </div>
+                </div>
+                <div class="md:col-span-5 bg-gradient-to-br from-[#cbe5f8] to-[#fbd5e5] border-2 border-[#4a3b32] rounded-2xl p-5 text-center space-y-2">
+                    <div class="text-4xl">🎟️</div>
+                    <p class="font-bubble text-lg text-slate-800">FREE ENTRY + CUPSLEEVE</p>
+                    <p class="text-xs text-slate-700">Cukup memesan 1 minuman bertema <em>Summer Blue Static</em> di kasir untuk mendapatkan set freebies.</p>
+                </div>
+            `;
+        }
+
+        function openMapGuide(cityKey) {
+            const city = eventCities[cityKey];
+            document.getElementById('infoModalContent').innerHTML = `
+                <h3 class="font-bubble text-2xl text-[#e66c9c] mb-2">🗺️ Map Guide: ${city.title}</h3>
+                <p class="text-xs font-bold text-slate-500 mb-3">${city.venue}</p>
+                <div class="bg-sky-50 border-2 border-dashed border-sky-300 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed">
+                    ${city.guide}
+                </div>
+            `;
+            document.getElementById('infoModal').classList.remove('hidden');
+            document.getElementById('infoModal').classList.add('flex');
+        }
+
+        /* ============================================================== */
+        /* 4. SECTION 02: GOODS LOOKUP (8 FREEBIES COLLECTOR TRAY)        */
+        /* ============================================================== */
+        const freebiesList = [
+            { id: 1, icon: "📒", name: "Journaling Kit", tier: "First 50 Visitors", desc: "Mini A6 grid notebook + 4 sheets of Y2K memo pads." },
+            { id: 2, icon: "🗒️", name: "Deco Paper", tier: "All Visitors", desc: "Pastel sky-blue & yellow collage sheets for scrapbooking." },
+            { id: 3, icon: "🥤", name: "Papercup", tier: "All Visitors", desc: "Custom printed 12oz cupsleeve & cup with Ohyul doodles." },
+            { id: 4, icon: "💌", name: "Postcard", tier: "All Visitors", desc: "310gsm matte art paper postcard featuring 26' Vacay." },
+            { id: 5, icon: "🪪", name: "ID Card", tier: "All Visitors", desc: "PVC holographic Ohyul Journaling Club member pass." },
+            { id: 6, icon: "🧷", name: "Pin Buttons", tier: "Stamp Rally", desc: "Set of 2 glossy 44mm badges (Banana & Good Vibes)." },
+            { id: 7, icon: "🎸", name: "Guitar Pick", tier: "First 100 Visitors", desc: "Custom celluloid pick printed with 562's Playbook logo." },
+            { id: 8, icon: "📿", name: "Stickers & Beads Bracelet", tier: "Special Lucky Draw", desc: "Die-cut vinyl sticker pack + handmade pastel beads bracelet." }
+        ];
+        let collectedSet = new Set([1, 3]);
+
+        function renderGoodsGrid() {
+            const grid = document.getElementById('goodsGrid');
+            grid.innerHTML = freebiesList.map(item => {
+                const isChecked = collectedSet.has(item.id);
+                return `
+                    <div onclick="inspectGood(${item.id})" class="bg-white border-2 ${isChecked ? 'border-pink-500 bg-pink-50/40' : 'border-slate-300'} rounded-2xl p-4 text-center hover:-translate-y-1 transition-all cursor-pointer relative shadow-2xs">
+                        <button onclick="event.stopPropagation(); toggleCollected(${item.id});" class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full border border-slate-400 flex items-center justify-center text-xs ${isChecked ? 'bg-pink-500 text-white border-pink-600' : 'bg-white text-transparent'} cursor-pointer" title="Tandai sudah dikoleksi">
+                            ✓
+                        </button>
+                        <div class="text-4xl mb-2">${item.icon}</div>
+                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight">${item.name}</h4>
+                        <span class="inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">${item.tier}</span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('collectedCount').textContent = collectedSet.size;
+        }
+
+        function toggleCollected(id) {
+            if (collectedSet.has(id)) collectedSet.delete(id);
+            else collectedSet.add(id);
+            renderGoodsGrid();
+        }
+
+        function inspectGood(id) {
+            const item = freebiesList.find(g => g.id === id);
+            if (!item) return;
+            document.getElementById('infoModalContent').innerHTML = `
+                <div class="text-center space-y-3">
+                    <div class="text-5xl">${item.icon}</div>
+                    <span class="inline-block bg-pink-100 text-pink-700 text-xs font-extrabold px-3 py-0.5 rounded-full">${item.tier}</span>
+                    <h3 class="font-bubble text-2xl text-slate-900">${item.name}</h3>
+                    <p class="text-sm text-slate-600">${item.desc}</p>
+                    <button onclick="toggleCollected(${item.id}); closeInfoModal();" class="mt-2 bg-[#fdf096] border-2 border-[#4a3b32] px-5 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+                        ${collectedSet.has(item.id) ? '✓ Sudah Dikoleksi (Hapus Tanda)' : '+ Tandai Sudah Dikoleksi'}
+                    </button>
+                </div>
+            `;
+            document.getElementById('infoModal').classList.remove('hidden');
+            document.getElementById('infoModal').classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+            document.getElementById('infoModal').classList.remove('flex');
+        }
+
+        /* ============================================================== */
+        /* 5. SECTION 03: ID CARD GENERATOR & PNG EXPORT                  */
+        /* ============================================================== */
+        let currentIdTheme = 'sky';
+
+        function updateIdPreview() {
+            const name = document.getElementById('idNameInput').value.trim() || 'OHYUL LOVER';
+            const dob = document.getElementById('idDobInput').value.trim() || '2005.01.23';
+            const spec = document.getElementById('idSpecInput').value;
+            document.getElementById('previewIdName').textContent = name.toUpperCase();
+            document.getElementById('previewIdDob').textContent = dob;
+            document.getElementById('previewIdSpec').textContent = spec;
+        }
+
+        function setIdTheme(theme) {
+            currentIdTheme = theme;
+            const card = document.getElementById('idCardPreview');
+            card.className = `id-theme-${theme} w-full max-w-[380px] rounded-3xl border-[3px] border-[#4a3b32] p-5 shadow-[8px_8px_0px_rgba(74,59,50,0.2)] relative overflow-hidden`;
+        }
+
+        function downloadIdCardPng() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 760;
+            canvas.height = 480;
+            const ctx = canvas.getContext('2d');
+
+            const gradients = {
+                sky: ['#d7efff', '#f5e6ff', '#fff2cc'],
+                pink: ['#ffd6e7', '#fff0d6', '#e2f5ff'],
+                mint: ['#d3f8e2', '#e4c1f9', '#fcf6bd'],
+                lavender: ['#e5d4ff', '#ffd6e0', '#d0f4de']
+            };
+            const cols = gradients[currentIdTheme] || gradients.sky;
+            const grad = ctx.createLinearGradient(0, 0, 760, 480);
+            grad.addColorStop(0, cols[0]);
+            grad.addColorStop(0.5, cols[1]);
+            grad.addColorStop(1, cols[2]);
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(12, 12, 736, 456, 36);
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#4a3b32';
+            ctx.stroke();
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 18px monospace';
+            ctx.fillText('SUMMER BLUE STATIC', 44, 62);
+
+            ctx.fillStyle = '#4a3b32';
+            ctx.font = 'bold 30px sans-serif';
+            ctx.fillText('OHYUL JOURNALING CLUB', 44, 98);
+            ctx.fillText('NO. 0562', 575, 85);
+
+            ctx.beginPath();
+            ctx.moveTo(44, 118);
+            ctx.lineTo(716, 118);
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Avatar Box
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(44, 145, 190, 220, 20);
+            ctx.fill();
+            ctx.stroke();
+
+            const avatarImg = document.getElementById('idCardAvatar');
+            try {
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(48, 149, 182, 212, 16);
+                ctx.clip();
+                ctx.drawImage(avatarImg, 48, 149, 182, 212);
+                ctx.restore();
+            } catch (e) { }
+
+            const name = document.getElementById('previewIdName').textContent;
+            const dob = document.getElementById('previewIdDob').textContent;
+            const spec = document.getElementById('previewIdSpec').textContent;
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 15px monospace';
+            ctx.fillText('MEMBER NAME', 265, 175);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 32px sans-serif';
+            ctx.fillText(name, 265, 212);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 15px monospace';
+            ctx.fillText('BIRTHDATE', 265, 258);
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 24px sans-serif';
+            ctx.fillText(dob, 265, 290);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 15px monospace';
+            ctx.fillText('SPECIALITY', 265, 334);
+            ctx.fillStyle = '#be185d';
+            ctx.font = 'bold 20px monospace';
+            ctx.fillText(spec, 265, 364);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 16px monospace';
+            ctx.fillText('VALID THRU: 2027.01.23   ★ 562 APPROVED ★', 44, 425);
+
+            const link = document.createElement('a');
+            link.download = `Ohyul-Journaling-Club-${name.replace(/\s+/g, '-')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('💾 ID Card PNG berhasil diunduh!');
+        }
+
+        /* ============================================================== */
+        /* 6. SECTION 04: Y2K CD PLAYER & WEB AUDIO LO-FI SYNTH           */
+        /* ============================================================== */
+        const tracks = [
+            { title: "01. SUMMER BLUE STATIC", artist: "Ohyul & 562 Collective", duration: "02:48", notes: [261.63, 329.63, 392.00, 493.88] },
+            { title: "02. 26' VACAY BREEZE", artist: "Jeju Tape Ver.", duration: "03:14", notes: [293.66, 349.23, 440.00, 523.25] },
+            { title: "03. GOOD VIBES (4040 MIX)", artist: "Scrapbook Lo-Fi", duration: "02:56", notes: [220.00, 261.63, 329.63, 392.00] },
+            { title: "04. JANUARY 23 WISH", artist: "Acoustic Polaroid", duration: "03:30", notes: [349.23, 440.00, 523.25, 659.25] }
+        ];
+        let currentTrackIdx = 0;
+        let isPlaying = false;
+        let audioCtx = null;
+        let synthTimer = null;
+
+        function renderPlaylist() {
+            const container = document.getElementById('playlistContainer');
+            container.innerHTML = tracks.map((t, idx) => {
+                const active = idx === currentTrackIdx;
+                return `
+                    <button onclick="selectTrack(${idx})" class="w-full text-left p-3.5 rounded-2xl border-2 ${active ? 'border-[#4a3b32] bg-[#fdf096]' : 'border-slate-200 bg-white hover:bg-sky-50'} flex items-center justify-between transition-all cursor-pointer">
+                        <div>
+                            <p class="font-bubble text-sm sm:text-base text-slate-900">${t.title}</p>
+                            <p class="text-xs text-slate-500">${t.artist}</p>
+                        </div>
+                        <span class="font-pixel text-xs font-bold text-slate-700">${active && isPlaying ? '🔊 PLAYING' : t.duration}</span>
+                    </button>
+                `;
+            }).join('');
+            document.getElementById('lcdTrackTitle').textContent = tracks[currentTrackIdx].title;
+            document.getElementById('lcdStatus').textContent = isPlaying ? 'PLAYING' : 'PAUSED';
+            document.getElementById('cdPlayBtn').textContent = isPlaying ? '⏸ PAUSE' : '▶ PLAY CD';
+            const disc = document.getElementById('cdDiscEl');
+            if (isPlaying) disc.classList.add('cd-spinning');
+            else disc.classList.remove('cd-spinning');
+        }
+
+        function startLoFiSynth() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            let step = 0;
+            clearInterval(synthTimer);
+            synthTimer = setInterval(() => {
+                if (!isPlaying) return;
+                const chord = tracks[currentTrackIdx].notes;
+                const freq = chord[step % chord.length];
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.58);
+                step++;
+            }, 600);
+        }
+
+        function toggleCdPlay() {
+            isPlaying = !isPlaying;
+            if (isPlaying) startLoFiSynth();
+            else clearInterval(synthTimer);
+            renderPlaylist();
+        }
+
+        function selectTrack(idx) {
+            currentTrackIdx = idx;
+            if (!isPlaying) isPlaying = true;
+            startLoFiSynth();
+            renderPlaylist();
+        }
+
+        function nextTrack() {
+            selectTrack((currentTrackIdx + 1) % tracks.length);
+        }
+
+        function prevTrack() {
+            selectTrack((currentTrackIdx - 1 + tracks.length) % tracks.length);
+        }
+
+        /* ============================================================== */
+        /* 7. TOAST HELPER & INITIALIZATION                               */
+        /* ============================================================== */
+        let toastTimeout;
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            banner.classList.remove('opacity-0', 'translate-y-4');
+            banner.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.remove('opacity-100', 'translate-y-0');
+                banner.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // Initialize Subpage Modules
+        selectEventCity('jakarta');
+        renderGoodsGrid();
+        renderPlaylist();
+    </script>
+</body>
+
+</html>
