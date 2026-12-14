@@ -2,7 +2,7 @@
 <html lang="id">
 
 <head>
-    <!-- versi-6: menu catatan baru -->
+    <!-- versi-7: link IG _seorina -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seor in Ice — Winter Y2K Pop Journal Hub</title>
@@ -763,7 +763,7 @@
                         <div>
                             <label class="block text-[11px] font-extrabold text-slate-700 uppercase mb-1">Username /
                                 Link Instagram</label>
-                            <input type="text" id="settingMainIg" placeholder="@4shoboiz atau https://instagram.com/..."
+                            <input type="text" id="settingMainIg" placeholder="@_seorina atau https://instagram.com/..."
                                 class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-sky-500">
                         </div>
                         <div>
@@ -806,7 +806,7 @@
                             <label class="block text-[11px] font-extrabold text-slate-700 uppercase mb-1">Username /
                                 Link Instagram</label>
                             <input type="text" id="settingSecondaryIg"
-                                placeholder="@4shoboiz atau https://instagram.com/..."
+                                placeholder="@_seorina atau https://instagram.com/..."
                                 class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-sky-500">
                         </div>
                         <div>
@@ -1158,10 +1158,10 @@
         const DEFAULT_SETTINGS = {
             mainImg: "img/PHOTO%201.png",
             mainCaption: "SEOR.27",
-            mainIg: "@4shoboiz",
+            mainIg: "@_seorina",
             secondaryImg: "img/PHOTO%202.png",
             secondaryCaption: "WINTER VACAY",
-            secondaryIg: "@4shoboiz"
+            secondaryIg: "@_seorina"
         };
 
         let tempUploadedMain = null;
@@ -1169,7 +1169,7 @@
 
         function normalizeInstagramUrl(input) {
             const val = (input || "").trim();
-            if (!val) return { url: "https://www.instagram.com/4shoboiz/", label: "@4shoboiz" };
+            if (!val) return { url: "https://www.instagram.com/_seorina/", label: "@_seorina" };
             if (val.startsWith("http://") || val.startsWith("https://")) {
                 const clean = val.replace(/\/$/, "");
                 const handle = clean.split("/").pop();
@@ -1182,7 +1182,7 @@
         function loadPhotoIgSettings() {
             let saved = DEFAULT_SETTINGS;
             try {
-                const raw = localStorage.getItem("seor_in_ice_polaroids_v2");
+                const raw = localStorage.getItem("seor_in_ice_polaroids_v3");
                 if (raw) saved = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
             } catch (e) { }
 
@@ -1252,7 +1252,7 @@
         function savePhotoIgSettings() {
             let current = DEFAULT_SETTINGS;
             try {
-                const raw = localStorage.getItem("seor_in_ice_polaroids_v2");
+                const raw = localStorage.getItem("seor_in_ice_polaroids_v3");
                 if (raw) current = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
             } catch (e) { }
 
@@ -1262,14 +1262,14 @@
             const updated = {
                 mainImg: tempUploadedMain || mainUrlInput || current.mainImg,
                 mainCaption: document.getElementById("settingMainCaption").value.trim() || "SEOR.27",
-                mainIg: document.getElementById("settingMainIg").value.trim() || "@4shoboiz",
+                mainIg: document.getElementById("settingMainIg").value.trim() || "@_seorina",
                 secondaryImg: tempUploadedSecondary || secUrlInput || current.secondaryImg,
                 secondaryCaption: document.getElementById("settingSecondaryCaption").value.trim() || "WINTER VACAY",
-                secondaryIg: document.getElementById("settingSecondaryIg").value.trim() || "@4shoboiz"
+                secondaryIg: document.getElementById("settingSecondaryIg").value.trim() || "@_seorina"
             };
 
             try {
-                localStorage.setItem("seor_in_ice_polaroids_v2", JSON.stringify(updated));
+                localStorage.setItem("seor_in_ice_polaroids_v3", JSON.stringify(updated));
             } catch (e) { }
 
             loadPhotoIgSettings();
@@ -1279,7 +1279,7 @@
 
         function resetPhotoIgSettings() {
             try {
-                localStorage.removeItem("seor_in_ice_polaroids_v2");
+                localStorage.removeItem("seor_in_ice_polaroids_v3");
             } catch (e) { }
             tempUploadedMain = null;
             tempUploadedSecondary = null;
