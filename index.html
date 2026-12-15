@@ -289,7 +289,14 @@
 <script>
 function fitFrontPage() {
     var el = document.getElementById('page1Front');
-    if (el) el.style.zoom = window.innerWidth < 768 ? window.innerWidth / 800 : '';
+    if (!el) return;
+    var phone = window.innerWidth < 768, z = window.innerWidth / 800;
+    el.style.zoom = phone ? z : '';
+    // HP: isi tinggi layar, jarak antar bagian dibagi rata supaya tidak ada ruang kosong di bawah
+    el.style.minHeight = phone ? (window.innerHeight / z) + 'px' : '';
+    el.style.display = phone ? 'flex' : '';
+    el.style.flexDirection = phone ? 'column' : '';
+    el.style.justifyContent = phone ? 'space-evenly' : '';
 }
 window.addEventListener('resize', fitFrontPage);
 window.addEventListener('load', fitFrontPage);
