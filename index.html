@@ -272,6 +272,29 @@
             else if (el.dataset.placeholder) el.src = el.dataset.placeholder;
         }
     </script>
+<style>
+@media (max-width: 767px) {
+    #page1Front { width: 800px; max-width: none; margin: 0; }
+    #page1Front .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+    #page1Front .md\:col-span-5 { grid-column: span 5 / span 5; }
+    #page1Front .md\:col-span-6 { grid-column: span 6 / span 6; }
+    #page1Front .md\:col-span-7 { grid-column: span 7 / span 7; }
+    #page1Front .md\:items-start { align-items: flex-start; }
+    #page1Front .md\:absolute { position: absolute; }
+    #page1Front .md\:-right-8 { right: -2rem; }
+    #page1Front .md\:top-1\/2 { top: 50%; }
+    #page1Front .md\:-translate-y-1\/2 { transform: translateY(-50%); }
+}
+</style>
+<script>
+function fitFrontPage() {
+    var el = document.getElementById('page1Front');
+    if (el) el.style.zoom = window.innerWidth < 768 ? window.innerWidth / 800 : '';
+}
+window.addEventListener('resize', fitFrontPage);
+window.addEventListener('load', fitFrontPage);
+document.addEventListener('DOMContentLoaded', fitFrontPage);
+</script>
 </head>
 
 <body class="relative selection:bg-sky-200 selection:text-sky-900">
