@@ -1234,8 +1234,8 @@
                 date: "Sunday, 10th Jan 2027",
                 time: "1 PM — 5PM WIB",
                 venue: "Pasaraya Blok M Gedung A, LG-02",
-                image: "img/e5d8c4e3-4ad6-4a0d-a417-ede498844ea1.jpg",
-                calUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Seor+in+Ice+%E2%80%94+Winter+Fan+Project+(Jakarta)&dates=20270123T040000Z/20270123T120000Z&details=Seor+in+Ice+Winter+Fan+Project+2027+at+BIJU+Jakarta&location=BIJU+Jakarta",
+                image: "img/toko.jpg",
+                registerUrl: "GANTI_DENGAN_LINK_GOOGLE_FORM",
                 guide: "Untuk claim freebies RSVP, tunjukkan struk pembelian minuman minimal 35k kepada kasir."
             }
         };
@@ -1263,8 +1263,8 @@
                         <p><strong>📍 Venue:</strong> ${city.venue}</p>
                     </div>
                     <div class="flex flex-wrap gap-2.5 pt-2">
-                        <a href="${city.calUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#7dd3fc] hover:bg-[#38bdf8] text-slate-900 border-2 border-[#1e3a5f] px-4 py-2 rounded-xl text-xs font-extrabold shadow-[3px_3px_0px_#1e3a5f]">
-                            🗓️ Add to Google Calendar ↗
+                        <a href="${city.registerUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#fde047] hover:bg-[#facc15] text-slate-900 border-2 border-[#1e3a5f] px-4 py-2 rounded-xl text-xs font-extrabold shadow-[3px_3px_0px_#1e3a5f]">
+                            📝 REGISTER HERE ↗
                         </a>
                         <button onclick="openMapGuide('${cityKey}')" class="bg-white hover:bg-sky-50 text-slate-800 border-2 border-[#1e3a5f] px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
                             🗺️ Map Guide & Tips
@@ -1272,7 +1272,7 @@
                     </div>
                 </div>
                 <div class="md:col-span-5 space-y-3">
-                    <img src="${city.image}" alt="${city.title}"
+                    <img src="${city.image}" onerror="tryNextExt(this)" alt="${city.title}"
                         class="w-full max-w-[280px] mx-auto h-auto rounded-2xl border-2 border-[#1e3a5f]">
                 </div>
             `;
