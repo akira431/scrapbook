@@ -1031,8 +1031,7 @@
                             <span id="volIcon" class="text-lg select-none">🔈</span>
                             <input id="volSlider" type="range" min="0" max="100" value="20" aria-label="Volume musik"
                                 class="flex-1 accent-[#1e3a5f] cursor-pointer">
-                            <span id="volPct"
-                                class="font-pixel text-xs font-bold text-slate-700 w-10 text-right">20%</span>
+                            <span id="volPct" class="font-pixel text-xs font-bold text-slate-700 w-10 text-right">20%</span>
                         </div>
                     </div>
                 </div>
@@ -1248,7 +1247,7 @@
                 time: "1 PM — 5 PM WIB",
                 venue: "Pasaraya Blok M Gedung A, LG-02",
                 image: "img/toko.jpg",
-                registerUrl: "https://forms.gle/jCCyPUvoAi8qfwjv5",
+                registerUrl: "GANTI_DENGAN_LINK_GOOGLE_FORM",
                 guide: "Untuk claim freebies RSVP, tunjukkan struk pembelian minuman minimal 35k kepada kasir."
             }
         };
@@ -1370,7 +1369,7 @@
         try {
             const v = parseFloat(localStorage.getItem('scrapbookVolume'));
             if (!isNaN(v) && v >= 0 && v <= 1) savedVol = v;
-        } catch (e) { }
+        } catch (e) {}
         bgAudio.volume = savedVol;
         bgAudio.addEventListener('ended', () => nextTrack());
         bgAudio.addEventListener('play', () => { isPlaying = true; renderPlaylist(); });
@@ -1415,7 +1414,7 @@
             updateVolIcon();
             sl.addEventListener('input', () => {
                 bgAudio.volume = sl.value / 100;
-                try { localStorage.setItem('scrapbookVolume', String(bgAudio.volume)); } catch (e) { }
+                try { localStorage.setItem('scrapbookVolume', String(bgAudio.volume)); } catch (e) {}
                 updateVolIcon();
             });
         }
@@ -1453,12 +1452,18 @@
             playAudio().then(ok => {
                 if (ok) return;
                 showToast('🎵 Ketuk di mana saja untuk memutar musik');
-                const events = ['pointerdown', 'click', 'keydown', 'touchend'];
-                const startOnce = () => {
-                    events.forEach(e => window.removeEventListener(e, startOnce, true));
-                    if (bgAudio.paused) playAudio();
+                // Di HP, hanya 'click' / 'touchend' / 'pointerup' / 'keydown' yang dihitung sebagai
+                // izin bunyi. Terus coba setiap interaksi sampai benar-benar berhasil diputar.
+                const events = ['click', 'touchend', 'pointerup', 'keydown'];
+                const stop = () => events.forEach(e => window.removeEventListener(e, tryOnTap, true));
+                const tryOnTap = (ev) => {
+                    // Tombol musik punya handler sendiri, jangan diganggu
+                    if (ev.target && ev.target.closest && ev.target.closest('[onclick*="toggleCdPlay"],[onclick*="Track"]')) return;
+                    if (!bgAudio.paused) { stop(); return; }
+                    playAudio().then(ok => { if (ok) stop(); });
                 };
-                events.forEach(e => window.addEventListener(e, startOnce, true));
+                events.forEach(e => window.addEventListener(e, tryOnTap, true));
+                bgAudio.addEventListener('play', stop, { once: true });
             });
         }
 
