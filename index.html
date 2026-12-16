@@ -1022,8 +1022,18 @@
                     </div>
 
                     <!-- 4-Track Playlist -->
-                    <div class="md:col-span-6 space-y-2.5" id="playlistContainer">
-                        <!-- Rendered by JS -->
+                    <div class="md:col-span-6">
+                        <div class="space-y-2.5" id="playlistContainer">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <!-- Pengaturan volume -->
+                        <div class="mt-4 flex items-center gap-3 p-3.5 rounded-2xl border-2 border-[#1e3a5f] bg-white">
+                            <span id="volIcon" class="text-lg select-none">🔈</span>
+                            <input id="volSlider" type="range" min="0" max="100" value="20" aria-label="Volume musik"
+                                class="flex-1 accent-[#1e3a5f] cursor-pointer">
+                            <span id="volPct"
+                                class="font-pixel text-xs font-bold text-slate-700 w-10 text-right">20%</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1042,6 +1052,10 @@
             <div id="infoModalContent"></div>
         </div>
     </div>
+
+    <!-- Tombol musik melayang: hanya play/pause -->
+    <button id="musicFab" onclick="toggleCdPlay()" title="Putar musik"
+        class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#fef08a] hover:bg-[#fde047] border-2 border-[#1e3a5f] shadow-[3px_3px_0px_#1e3a5f] text-xl flex items-center justify-center cursor-pointer">🎵</button>
 
     <!-- ================================================================== -->
     <!-- TOAST NOTIFICATION BANNER                                          -->
@@ -1235,7 +1249,7 @@
                 time: "1 PM — 5PM WIB",
                 venue: "Pasaraya Blok M Gedung A, LG-02",
                 image: "img/toko.jpg",
-                registerUrl: "GANTI_DENGAN_LINK_GOOGLE_FORM",
+                registerUrl: "https://forms.gle/jCCyPUvoAi8qfwjv5",
                 guide: "Untuk claim freebies RSVP, tunjukkan struk pembelian minuman minimal 35k kepada kasir."
             }
         };
@@ -1342,15 +1356,26 @@
         /* 6. SECTION 04: Y2K CD PLAYER & WEB AUDIO WINTER SYNTH          */
         /* ============================================================== */
         const tracks = [
-            { title: "01. SEOR IN ICE (OVERTURE)", artist: "Seor IN Winter Collective", duration: "02:48", notes: [329.63, 392.00, 493.88, 587.33] },
-            { title: "02. GLACIER SKATE WALTZ", artist: "Ice Rink Tape Ver.", duration: "03:14", notes: [293.66, 369.99, 440.00, 587.33] },
-            { title: "03. GOLDEN STARDUST TRAIL", artist: "Snowy Lo-Fi", duration: "02:56", notes: [261.63, 329.63, 392.00, 523.25] },
-            { title: "04. JANUARY FROST WISH", artist: "Acoustic Music Box", duration: "03:30", notes: [392.00, 493.88, 587.33, 783.99] }
+            { title: "01. PURE LOVE", artist: "Seorina", duration: "03:13", src: "musik/pure-love.mp3" },
+            { title: "02. LOVE IN DISGUISE OST", artist: "Cover by Seorina feat Zairo", duration: "03:27", src: "musik/love-in-disguise.mp3" },
+            { title: "03. LADY IN THE RAINY NIGHT", artist: "여우야 (女雨夜)", duration: "04:07", src: "musik/lady-in-the-rainy-night.mp3" },
+            { title: "04. DALLIGI (달리기)", artist: "Seorina, N · Oh My Ghost Clients OST Pt.4", duration: "03:58", src: "musik/dalligi.mp3" }
         ];
         let currentTrackIdx = 0;
         let isPlaying = false;
-        let audioCtx = null;
-        let synthTimer = null;
+
+        const bgAudio = new Audio(tracks[0].src);
+        bgAudio.preload = 'auto';
+        const DEFAULT_VOL = 0.2; // volume awal (0 - 1), kecilkan/besarkan di sini
+        let savedVol = DEFAULT_VOL;
+        try {
+            const v = parseFloat(localStorage.getItem('scrapbookVolume'));
+            if (!isNaN(v) && v >= 0 && v <= 1) savedVol = v;
+        } catch (e) { }
+        bgAudio.volume = savedVol;
+        bgAudio.addEventListener('ended', () => nextTrack());
+        bgAudio.addEventListener('play', () => { isPlaying = true; renderPlaylist(); });
+        bgAudio.addEventListener('pause', () => { isPlaying = false; renderPlaylist(); });
 
         function renderPlaylist() {
             const container = document.getElementById('playlistContainer');
@@ -1372,42 +1397,46 @@
             const disc = document.getElementById('cdDiscEl');
             if (isPlaying) disc.classList.add('cd-spinning');
             else disc.classList.remove('cd-spinning');
+            const fab = document.getElementById('musicFab');
+            if (fab) {
+                fab.textContent = isPlaying ? '⏸' : '🎵';
+                fab.title = isPlaying ? 'Jeda musik' : 'Putar musik';
+                fab.classList.toggle('cd-spinning-fab', isPlaying);
+            }
         }
 
-        function startLoFiSynth() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            let step = 0;
-            clearInterval(synthTimer);
-            synthTimer = setInterval(() => {
-                if (!isPlaying) return;
-                const chord = tracks[currentTrackIdx].notes;
-                const freq = chord[step % chord.length];
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.68);
-                step++;
-            }, 600);
+        function updateVolIcon() {
+            const v = bgAudio.volume;
+            document.getElementById('volIcon').textContent = v === 0 ? '🔇' : (v < 0.4 ? '🔈' : '🔉');
+            document.getElementById('volPct').textContent = Math.round(v * 100) + '%';
+        }
+        function initVolume() {
+            const sl = document.getElementById('volSlider');
+            sl.value = Math.round(bgAudio.volume * 100);
+            updateVolIcon();
+            sl.addEventListener('input', () => {
+                bgAudio.volume = sl.value / 100;
+                try { localStorage.setItem('scrapbookVolume', String(bgAudio.volume)); } catch (e) { }
+                updateVolIcon();
+            });
+        }
+
+        function playAudio() {
+            const p = bgAudio.play();
+            if (p && p.catch) return p.then(() => true).catch(() => false);
+            return Promise.resolve(true);
         }
 
         function toggleCdPlay() {
-            isPlaying = !isPlaying;
-            if (isPlaying) startLoFiSynth();
-            else clearInterval(synthTimer);
-            renderPlaylist();
+            if (bgAudio.paused) playAudio();
+            else bgAudio.pause();
         }
 
         function selectTrack(idx) {
             currentTrackIdx = idx;
-            if (!isPlaying) isPlaying = true;
-            startLoFiSynth();
+            bgAudio.src = tracks[idx].src;
+            bgAudio.load();
+            playAudio();
             renderPlaylist();
         }
 
@@ -1417,6 +1446,21 @@
 
         function prevTrack() {
             selectTrack((currentTrackIdx - 1 + tracks.length) % tracks.length);
+        }
+
+        // AUTOPLAY saat web dibuka. Browser sering memblokir suara otomatis,
+        // jadi kalau ditolak, musik mulai pada interaksi pertama (klik/ketuk/tombol).
+        function tryAutoplay() {
+            playAudio().then(ok => {
+                if (ok) return;
+                showToast('🎵 Ketuk di mana saja untuk memutar musik');
+                const events = ['pointerdown', 'click', 'keydown', 'touchend'];
+                const startOnce = () => {
+                    events.forEach(e => window.removeEventListener(e, startOnce, true));
+                    if (bgAudio.paused) playAudio();
+                };
+                events.forEach(e => window.addEventListener(e, startOnce, true));
+            });
         }
 
         /* ============================================================== */
@@ -1440,6 +1484,8 @@
         selectEventCity('jakarta');
         selectFrameCountry(0);
         renderPlaylist();
+        initVolume();
+        tryAutoplay();
     </script>
 </body>
 
