@@ -260,6 +260,21 @@
         .cd-spinning {
             animation: spinSlow 6s linear infinite;
         }
+
+        /* Goods: gambar tidak bisa diklik kanan / di-drag / ditahan lama untuk disimpan */
+        #sub-goods img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        #sub-goods {
+            -webkit-touch-callout: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
     </style>
     <script>
         // Coba ekstensi lain jika file di folder img bukan .png
@@ -301,6 +316,14 @@
                 else im.addEventListener("load", () => knockoutBlack(im), { once: true });
             });
         });
+
+        // Goods: blok klik kanan & drag pada semua gambar di halaman Goods Preview
+        (function () {
+            const block = e => { if (e.target.closest && e.target.closest("#sub-goods")) e.preventDefault(); };
+            document.addEventListener("contextmenu", block);
+            document.addEventListener("dragstart", block);
+            document.addEventListener("selectstart", block);
+        })();
     </script>
 </head>
 
