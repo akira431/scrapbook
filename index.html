@@ -271,6 +271,36 @@
             if (next < exts.length) el.src = m[1] + "." + exts[next];
             else if (el.dataset.placeholder) el.src = el.dataset.placeholder;
         }
+
+        // Hilangkan latar hitam (yang tersambung ke tepi gambar) pada <img data-knockout>.
+        // Kalau browser menolak (mis. dibuka via file://), gambar tetap tampil apa adanya.
+        function knockoutBlack(img) {
+            try {
+                const c = document.createElement("canvas");
+                const sc = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+                const w = c.width = Math.round(img.naturalWidth * sc), h = c.height = Math.round(img.naturalHeight * sc);
+                const x = c.getContext("2d"); x.drawImage(img, 0, 0, w, h);
+                const d = x.getImageData(0, 0, w, h), p = d.data, seen = new Uint8Array(w * h), st = [];
+                const dark = i => Math.max(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) < 55;
+                const push = i => { if (!seen[i] && dark(i)) { seen[i] = 1; st.push(i); } };
+                for (let i = 0; i < w; i++) { push(i); push((h - 1) * w + i); }
+                for (let j = 0; j < h; j++) { push(j * w); push(j * w + w - 1); }
+                while (st.length) {
+                    const i = st.pop(), px = i % w;
+                    if (px > 0) push(i - 1); if (px < w - 1) push(i + 1);
+                    if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w);
+                }
+                for (let i = 0; i < w * h; i++) if (seen[i]) p[i * 4 + 3] = 0;
+                x.putImageData(d, 0, 0);
+                img.onerror = null; img.removeAttribute("data-knockout"); img.src = c.toDataURL("image/png");
+            } catch (e) { /* biarkan apa adanya */ }
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll("img[data-knockout]").forEach(im => {
+                if (im.complete && im.naturalWidth) knockoutBlack(im);
+                else im.addEventListener("load", () => knockoutBlack(im), { once: true });
+            });
+        });
     </script>
 </head>
 
@@ -910,78 +940,78 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-5">
                     <div
                         class=" bg-white border-2 border-[#1e3a5f] rounded-2xl p-3 shadow-[3px_3px_0px_#bae6fd] flex flex-col">
-                        <div class="flex gap-2 h-40 sm:h-52 mb-3">
+                        <div class="flex gap-2 h-40 sm:h-52">
                             <div
-                                class="flex-1 min-w-0 bg-sky-50 rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
+                                class="flex-1 min-w-0 bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
                                 <img src="img/CUPSLEEVE%20MOCK%20UP.png" onerror="tryNextExt(this)"
                                     alt="Cupsleeve Mock Up" loading="lazy" class="max-w-full max-h-full object-contain">
                             </div>
                         </div>
-                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center">Cupsleeve
-                        </h4>
+                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center mt-3">
+                            Cupsleeve</h4>
                     </div>
                     <div
                         class=" bg-white border-2 border-[#1e3a5f] rounded-2xl p-3 shadow-[3px_3px_0px_#bae6fd] flex flex-col">
-                        <div class="flex gap-2 h-40 sm:h-52 mb-3">
+                        <div class="flex gap-2 h-40 sm:h-52">
                             <div
-                                class="flex-1 min-w-0 bg-black rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
+                                class="flex-1 min-w-0 bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
                                 <img src="img/MOCK%20UP%20PIN%20BUTTON.png" onerror="tryNextExt(this)"
                                     alt="Mock Up Pin Button" loading="lazy"
                                     class="max-w-full max-h-full object-contain">
                             </div>
                         </div>
-                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center"> Pin
+                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center mt-3">Pin
                             Button</h4>
                     </div>
                     <div
                         class=" bg-white border-2 border-[#1e3a5f] rounded-2xl p-3 shadow-[3px_3px_0px_#bae6fd] flex flex-col">
-                        <div class="flex gap-2 h-40 sm:h-52 mb-3">
+                        <div class="flex gap-2 h-40 sm:h-52">
                             <div
-                                class="flex-1 min-w-0 bg-sky-50 rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
+                                class="flex-1 min-w-0 bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
                                 <img src="img/PHOTO%20STRIP.png" onerror="tryNextExt(this)" alt="Photo Strip"
                                     loading="lazy" class="max-w-full max-h-full object-contain">
                             </div>
                         </div>
-                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center">Photo
+                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center mt-3">Photo
                             Strip</h4>
                     </div>
                     <div
                         class=" bg-white border-2 border-[#1e3a5f] rounded-2xl p-3 shadow-[3px_3px_0px_#bae6fd] flex flex-col">
-                        <div class="flex gap-2 h-40 sm:h-52 mb-3">
+                        <div class="flex gap-2 h-40 sm:h-52">
                             <div
-                                class="flex-1 min-w-0 bg-sky-50 rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
+                                class="flex-1 min-w-0 bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
                                 <img src="img/Photo%20ID%20%28FRONT%29.png" onerror="tryNextExt(this)"
                                     alt="Photo ID (Front + Back)" loading="lazy"
                                     class="max-w-full max-h-full object-contain">
                             </div>
                             <div
-                                class="flex-1 min-w-0 bg-sky-50 rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
+                                class="flex-1 min-w-0 bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
                                 <img src="img/PHOTO%20ID%20BACK.png" onerror="tryNextExt(this)"
                                     alt="Photo ID (Front + Back)" loading="lazy"
                                     class="max-w-full max-h-full object-contain">
                             </div>
                         </div>
-                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center">Photo ID
-                        </h4>
+                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center mt-3">Photo
+                            ID</h4>
                     </div>
                     <div
                         class="col-span-2 bg-white border-2 border-[#1e3a5f] rounded-2xl p-3 shadow-[3px_3px_0px_#bae6fd] flex flex-col">
-                        <div class="flex gap-2 h-40 sm:h-52 mb-3">
+                        <div class="flex gap-2 h-40 sm:h-52">
                             <div
-                                class="flex-1 min-w-0 bg-black rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
+                                class="flex-1 min-w-0 bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
                                 <img src="img/MOCK%20UP%20ACRYLIC.png" onerror="tryNextExt(this)"
                                     alt="Mock Up Acrylic + Webbing Akrilik" loading="lazy"
                                     class="max-w-full max-h-full object-contain">
                             </div>
                             <div
-                                class="flex-1 min-w-0 bg-black rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
-                                <img src="img/Webbing%20akrilik.png" onerror="tryNextExt(this)"
+                                class="flex-1 min-w-0 bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f]/15 overflow-hidden flex items-center justify-center">
+                                <img src="img/Webbing%20akrilik.png" data-knockout="1" onerror="tryNextExt(this)"
                                     alt="Mock Up Acrylic + Webbing Akrilik" loading="lazy"
                                     class="max-w-full max-h-full object-contain">
                             </div>
                         </div>
-                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center"> Acrylic +
-                            Webbing Akrilik</h4>
+                        <h4 class="font-bubble text-sm sm:text-base text-slate-800 leading-tight text-center mt-3">
+                            Acrylic + Webbing Akrilik</h4>
                     </div>
                     <div
                         class="col-span-2 sm:col-span-3 bg-[#fffbe6] border-2 border-dashed border-[#1e3a5f] rounded-2xl p-4 sm:p-5 shadow-[3px_3px_0px_#fde68a]">
@@ -993,16 +1023,19 @@
                                 these sticker inside the pack ✨</p>
                         </div>
                         <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto">
-                            <div class="bg-black rounded-xl border-2 border-[#1e3a5f] overflow-hidden aspect-square">
-                                <img src="img/stiker%201.jpeg" onerror="tryNextExt(this)" alt="Mystery Gift 1"
+                            <div
+                                class="bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f] overflow-hidden aspect-square">
+                                <img src="img/stiker1-cut.png" onerror="tryNextExt(this)" alt="Mystery Gift 1"
                                     loading="lazy" class="w-full h-full object-contain">
                             </div>
-                            <div class="bg-black rounded-xl border-2 border-[#1e3a5f] overflow-hidden aspect-square">
-                                <img src="img/stiker%202.jpeg" onerror="tryNextExt(this)" alt="Mystery Gift 2"
+                            <div
+                                class="bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f] overflow-hidden aspect-square">
+                                <img src="img/stiker2-cut.png" onerror="tryNextExt(this)" alt="Mystery Gift 2"
                                     loading="lazy" class="w-full h-full object-contain">
                             </div>
-                            <div class="bg-black rounded-xl border-2 border-[#1e3a5f] overflow-hidden aspect-square">
-                                <img src="img/stiker%203.jpeg" onerror="tryNextExt(this)" alt="Mystery Gift 3"
+                            <div
+                                class="bg-gradient-to-b from-[#9ad3f0] to-[#cfeaf9] rounded-xl border-2 border-[#1e3a5f] overflow-hidden aspect-square">
+                                <img src="img/stiker3-cut.png" onerror="tryNextExt(this)" alt="Mystery Gift 3"
                                     loading="lazy" class="w-full h-full object-contain">
                             </div>
                         </div>
